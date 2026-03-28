@@ -12,6 +12,7 @@ import (
 	"time"
 
 	basechannels "github.com/sipeed/picoclaw/pkg/channels"
+	"github.com/sipeed/picoclaw/pkg"
 	"github.com/sipeed/picoclaw/pkg/config"
 	"github.com/sipeed/picoclaw/pkg/fileutil"
 	"github.com/sipeed/picoclaw/pkg/logger"
@@ -40,8 +41,7 @@ func picoclawHomeDir() string {
 	if home := os.Getenv(config.EnvHome); home != "" {
 		return home
 	}
-	userHome, _ := os.UserHomeDir()
-	return filepath.Join(userHome, ".picoclaw")
+	return pkg.DefaultPicoclawHomeDir()
 }
 
 func buildWeixinSyncBufPath(cfg config.WeixinConfig) string {

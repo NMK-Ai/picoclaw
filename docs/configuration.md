@@ -15,6 +15,8 @@ You can override default paths using environment variables. This is useful for p
 | `PICOCLAW_CONFIG` | Overrides the path to the configuration file. This directly tells picoclaw which `config.json` to load, ignoring all other locations. | `~/.picoclaw/config.json` |
 | `PICOCLAW_HOME`   | Overrides the root directory for picoclaw data. This changes the default location of the `workspace` and other data directories.          | `~/.picoclaw`             |
 
+When `$HOME` is not writable (for example factory images where `$HOME` points at a read-only tree such as `/system/...`), PicoClaw falls back to storing its default data directory under `$TMPDIR/picoclaw-home` (on Linux, `$TMPDIR` is often empty and `/tmp` is used). Set `PICOCLAW_HOME` to a persistent path on writable storage (for example `/data/picoclaw-data`) if you need data to survive `/tmp` cleanup on your platform.
+
 **Examples:**
 
 ```bash

@@ -44,8 +44,7 @@ func authFilePath() string {
 	if home := os.Getenv(config.EnvHome); home != "" {
 		return filepath.Join(home, "auth.json")
 	}
-	home, _ := os.UserHomeDir()
-	return filepath.Join(home, pkg.DefaultPicoClawHome, "auth.json")
+	return filepath.Join(pkg.DefaultPicoclawHomeDir(), "auth.json")
 }
 
 func LoadStore() (*AuthStore, error) {

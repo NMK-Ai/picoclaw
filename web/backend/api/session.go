@@ -12,6 +12,7 @@ import (
 	"strings"
 	"time"
 
+	"github.com/sipeed/picoclaw/pkg"
 	"github.com/sipeed/picoclaw/pkg/config"
 	"github.com/sipeed/picoclaw/pkg/providers"
 )
@@ -257,8 +258,7 @@ func (h *Handler) sessionsDir() (string, error) {
 
 	workspace := cfg.Agents.Defaults.Workspace
 	if workspace == "" {
-		home, _ := os.UserHomeDir()
-		workspace = filepath.Join(home, ".picoclaw", "workspace")
+		workspace = filepath.Join(pkg.DefaultPicoclawHomeDir(), "workspace")
 	}
 
 	// Expand ~ prefix

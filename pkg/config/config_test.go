@@ -784,10 +784,10 @@ func TestDefaultConfig_WorkspacePath_Default(t *testing.T) {
 
 	var fakeHome string
 	if runtime.GOOS == "windows" {
-		fakeHome = `C:\tmp\home`
+		fakeHome = t.TempDir()
 		t.Setenv("USERPROFILE", fakeHome)
 	} else {
-		fakeHome = "/tmp/home"
+		fakeHome = t.TempDir()
 		t.Setenv("HOME", fakeHome)
 	}
 

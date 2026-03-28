@@ -10,6 +10,7 @@ import (
 	"regexp"
 	"strings"
 
+	"github.com/sipeed/picoclaw/pkg"
 	"github.com/sipeed/picoclaw/pkg/config"
 	"github.com/sipeed/picoclaw/pkg/skills"
 )
@@ -312,11 +313,7 @@ func globalConfigDir() string {
 	if home := os.Getenv(config.EnvHome); home != "" {
 		return home
 	}
-	home, err := os.UserHomeDir()
-	if err != nil {
-		return ""
-	}
-	return filepath.Join(home, ".picoclaw")
+	return pkg.DefaultPicoclawHomeDir()
 }
 
 func builtinSkillsDir() string {

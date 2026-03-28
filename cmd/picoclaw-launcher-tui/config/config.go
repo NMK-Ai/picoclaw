@@ -15,16 +15,13 @@ import (
 
 	"github.com/BurntSushi/toml"
 
+	"github.com/sipeed/picoclaw/pkg"
 	"github.com/sipeed/picoclaw/pkg/fileutil"
 )
 
 // DefaultConfigPath returns the default path to the tui.toml config file.
 func DefaultConfigPath() string {
-	home, err := os.UserHomeDir()
-	if err != nil {
-		home = "."
-	}
-	return filepath.Join(home, ".picoclaw", "tui.toml")
+	return filepath.Join(pkg.DefaultPicoclawHomeDir(), "tui.toml")
 }
 
 // TUIConfig is the top-level structure of ~/.picoclaw/tui.toml.
@@ -155,11 +152,7 @@ func (p *Provider) UsersForScheme(schemeName string) []User {
 // Adds/replaces a "tui-prefer" model entry and sets it as the default model.
 // Preserves all other existing fields in the config file unchanged.
 func SyncSelectedModelToMainConfig(scheme Scheme, user User, modelID string) error {
-	home, err := os.UserHomeDir()
-	if err != nil {
-		home = "."
-	}
-	mainConfigPath := filepath.Join(home, ".picoclaw", "config.json")
+	mainConfigPath := filepath.Join(pkg.DefaultPicoclawHomeDir(), "config.json")
 
 	var cfg map[string]any
 	if data, readErr := os.ReadFile(mainConfigPath); readErr == nil {

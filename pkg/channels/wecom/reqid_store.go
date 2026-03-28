@@ -7,6 +7,9 @@ import (
 	"path/filepath"
 	"sync"
 	"time"
+
+	"github.com/sipeed/picoclaw/pkg"
+	"github.com/sipeed/picoclaw/pkg/config"
 )
 
 type wecomRoute struct {
@@ -35,10 +38,10 @@ func newReqIDStore(path string) *reqIDStore {
 }
 
 func defaultReqIDStorePath() string {
-	if home, err := os.UserHomeDir(); err == nil && home != "" {
-		return filepath.Join(home, ".picoclaw", "wecom", "reqid-store.json")
+	if home := os.Getenv(config.EnvHome); home != "" {
+		return filepath.Join(home, "wecom", "reqid-store.json")
 	}
-	return filepath.Join(os.TempDir(), "picoclaw-wecom-reqid-store.json")
+	return filepath.Join(pkg.DefaultPicoclawHomeDir(), "wecom", "reqid-store.json")
 }
 
 func (s *reqIDStore) Put(chatID, reqID string, chatType uint32, ttl time.Duration) error {

@@ -38,6 +38,8 @@ import (
 	"os"
 	"path/filepath"
 	"strings"
+
+	"github.com/sipeed/picoclaw/pkg"
 )
 
 // PassphraseEnvVar is the environment variable that holds the encryption passphrase.
@@ -265,6 +267,13 @@ func allowedSSHKeyPath(path string) bool {
 	// Within PICOCLAW_HOME.
 	if picoHome := os.Getenv(picoclawHome); picoHome != "" {
 		if isWithinDir(clean, picoHome) {
+			return true
+		}
+	}
+
+	// Within resolved default picoclaw home (includes /tmp/picoclaw-home when $HOME is read-only).
+	if defHome := pkg.DefaultPicoclawHomeDir(); defHome != "" {
+		if isWithinDir(clean, defHome) {
 			return true
 		}
 	}

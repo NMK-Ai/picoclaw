@@ -1081,11 +1081,11 @@ func LoadConfig(path string) (*Config, error) {
 
 	// Ensure Workspace has a default if not set
 	if cfg.Agents.Defaults.Workspace == "" {
-		homePath, _ := os.UserHomeDir()
+		var homePath string
 		if picoclawHome := os.Getenv(EnvHome); picoclawHome != "" {
 			homePath = picoclawHome
-		} else if homePath != "" {
-			homePath = filepath.Join(homePath, pkg.DefaultPicoClawHome)
+		} else {
+			homePath = pkg.DefaultPicoclawHomeDir()
 		}
 		cfg.Agents.Defaults.Workspace = filepath.Join(homePath, pkg.WorkspaceName)
 	}

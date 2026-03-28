@@ -17,8 +17,7 @@ func GetPicoclawHome() string {
 	if home := os.Getenv(config.EnvHome); home != "" {
 		return home
 	}
-	home, _ := os.UserHomeDir()
-	return filepath.Join(home, pkg.DefaultPicoClawHome)
+	return pkg.DefaultPicoclawHomeDir()
 }
 
 func GetConfigPath() string {

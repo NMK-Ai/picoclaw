@@ -62,11 +62,7 @@ func getGlobalConfigDir() string {
 	if home := os.Getenv(config.EnvHome); home != "" {
 		return home
 	}
-	home, err := os.UserHomeDir()
-	if err != nil {
-		return ""
-	}
-	return filepath.Join(home, pkg.DefaultPicoClawHome)
+	return pkg.DefaultPicoclawHomeDir()
 }
 
 func NewContextBuilder(workspace string) *ContextBuilder {
